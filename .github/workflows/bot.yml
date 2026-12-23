@@ -1,19 +1,23 @@
-name: Run BFA STREAM TV Bot 24/7
+
+name: BFA STREAM TV Bot - PRIMARY
 
 on:
-  workflow_dispatch: # Manual နှိပ်ခိုင်းဖို့
+  workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *' # 5 မိနစ်တစ်ခါ Auto Check/Restart လုပ်မည်
+    - cron: '*/5 * * * *'
 
-# Bot အပြိုင် မပွင့်စေရန်နှင့် Trigger အသစ်လာပါက အဟောင်းကို သတ်ပြီး ပြန်စရန်
 concurrency:
   group: bfa-stream-bot
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 350 # 6 နာရီနီးပါး run မယ်
+    timeout-minutes: 350
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,8 +30,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Bot
+      - name: Start Primary Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: python app.py
-        
